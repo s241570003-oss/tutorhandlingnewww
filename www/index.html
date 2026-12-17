@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Personal Task Planner</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <main class="app">
+        <canvas id="confettiCanvas"></canvas>
+
+        <div class="viewport">
+
+            <!-- SCREEN 1: TASK LIST -->
+            <section class="screen" id="listScreen">
+                <header class="app-header">
+                    <div class="header-top">
+                        <div>
+                            <p class="greeting" id="greetingLabel">Good evening</p>
+                            <h1>My Tasks</h1>
+                            <p class="subtitle" id="dateLabel"></p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="theme-btn" id="themeBtn" title="Toggle Dark Mode"
+                                aria-label="Toggle Dark Mode">🌙</button>
+                            <div class="progress-badge" id="taskCounter">0/0</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="streak-pill" id="streakPill">🔥 0 Done</span>
+                    </div>
+                </header>
+
+                <!-- Search Bar -->
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" placeholder="Search tasks..." autocomplete="off" />
+                </div>
+
+                <!-- Add Task Form -->
+                <form class="add-form" id="addTaskForm" novalidate>
+                    <div class="input-group">
+                        <input type="text" id="taskInput" placeholder="What do you need to do?" autocomplete="off" />
+                        <button type="submit" class="btn-add" aria-label="Add task">+</button>
+                    </div>
+                    <div class="add-options">
+                        <select id="categorySelect" aria-label="Category">
+                            <option value="personal">🏠 Personal</option>
+                            <option value="study">📚 Study</option>
+                            <option value="work">💼 Work</option>
+                            <option value="fitness">💪 Fitness</option>
+                        </select>
+                        <label class="mini-priority">
+                            <input type="checkbox" id="quickPriority" />
+                            <span>⚡ High</span>
+                        </label>
+                    </div>
+                    <small class="validation-msg" id="validationMsg"></small>
+                </form>
+
+                <!-- Filter Tabs -->
+                <div class="tabs">
+                    <button class="tab active" data-filter="all">All</button>
+                    <button class="tab" data-filter="active">Active</button>
+                    <button class="tab" data-filter="done">Done</button>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list" id="taskList"></div>
+
+                <!-- Bottom Clear Bar -->
+                <footer class="clear-bar">
+                    <button class="clear-btn" id="clearDoneBtn">Clear Done</button>
+                    <button class="clear-btn danger" id="clearAllBtn">Clear All</button>
+                </footer>
+            </section>
+
+            <!-- SCREEN 2: TASK DETAILS -->
+            <section class="screen" id="detailScreen">
+                <header class="detail-header">
+                    <button class="icon-btn" id="backBtn">← Back</button>
+                    <h2>Edit Task</h2>
+                    <button class="icon-btn danger" id="detailDeleteBtn">Delete</button>
+                </header>
+
+                <div class="detail-body">
+                    <div class="field">
+                        <label for="detailTitle">Task Title</label>
+                        <input type="text" id="detailTitle" placeholder="Task title..." />
+                    </div>
+
+                    <div class="field">
+                        <label for="detailCategory">Category</label>
+                        <select id="detailCategory">
+                            <option value="personal">🏠 Personal</option>
+                            <option value="study">📚 Study</option>
+                            <option value="work">💼 Work</option>
+                            <option value="fitness">💪 Fitness</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="detailDue">Due Date</label>
+                        <input type="date" id="detailDue" />
+                    </div>
+
+                    <div class="field">
+                        <label for="detailNotes">Notes</label>
+                        <textarea id="detailNotes" rows="4" placeholder="Add notes, links, or details..."></textarea>
+                    </div>
+
+                    <div class="toggle-card">
+                        <div>
+                            <strong>High Priority</strong>
+                            <p>Highlight this task with an urgent badge</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="detailPriority" />
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-card">
+                        <div>
+                            <strong>Completed</strong>
+                            <p>Mark this task as finished</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="detailCompleted" />
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <button class="btn-save" id="saveDetailBtn">Save Changes</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Confirm Clear All Modal -->
+        <div class="modal-backdrop" id="confirmModal">
+            <div class="modal-box">
+                <h3>Clear all tasks?</h3>
+                <p>This will remove every task in your planner. You can still tap Undo right after.</p>
+                <div class="modal-actions">
+                    <button class="modal-btn cancel" id="cancelClearBtn">Cancel</button>
+                    <button class="modal-btn confirm" id="confirmClearBtn">Clear All</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast with optional Undo -->
+        <div class="toast" id="toast">
+            <span id="toastText"></span>
+            <button id="undoBtn" class="undo-btn hidden">Undo</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
